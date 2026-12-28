@@ -52,19 +52,17 @@ Because all business rules, OAuth 2.0 flows, relay permissions, rate limits, and
 
 Amazon's Account Linking documentation states that **Let's Encrypt (`letsencrypt.org`) TLS certificates are not supported**. Before configuring Account Linking, ensure your `doorking-api` hostname serves a certificate from a supported public CA such as ZeroSSL.
 
-With Caddy, switch the ACME issuer to ZeroSSL using either EAB credentials or a ZeroSSL API key:
+With Caddy, scope ZeroSSL's free ACME issuer (via EAB credentials) strictly to your Alexa linking site block so global `cert_issuer acme` and `on_demand_tls` custom domains stay on Let's Encrypt untouched:
 
 ```caddyfile
-# Option A: ZeroSSL via ACME + EAB credentials
-{
-    cert_issuer acme https://acme.zerossl.com/v2/DV90 {
-        eab <ZEROSSL_EAB_KEY_ID> <ZEROSSL_EAB_MAC_KEY>
-    }
-}
-
-# Option B: ZeroSSL API key
-{
-    cert_issuer zerossl <ZEROSSL_API_KEY>
+gate.example.com {
+	tls {
+		issuer acme {
+			dir https://acme.zerossl.com/v2/DV90
+			eab <ZEROSSL_EAB_KEY_ID> <ZEROSSL_EAB_MAC_KEY>
+		}
+	}
+	import doorking_app
 }
 ```
 
