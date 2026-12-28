@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Stateless Alexa Smart Home v3 Lambda adapter for DoorKing Gate Manager.
+
+Parameters:
+  DoorkingApiBaseUrl:
+    Type: String
+    Description: HTTPS origin of your DoorKing Gate Manager API server without a trailing slash (for example https://gate.example.com).
+    AllowedPattern: '^https://[^/?#@]+$'
+    ConstraintDescription: Must be an https:// origin with no path or trailing slash.
+  SkillId:
+    Type: String
+    Description: Alexa Smart Home Skill ID from the Alexa Developer Console (amzn1.ask.skill.<uuid>).
+    AllowedPattern: '^amzn1\.ask\.skill\.[0-9a-f-]+$'
+    ConstraintDescription: Must match amzn1.ask.skill.<uuid>.
+
+Resources:
+  DoorkingAlexaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/
+      Handler: index.handler
+      Runtime: nodejs24.x
+      Architectures:
+        - arm64
+      MemorySize: 256
+      Timeout: 8
+      Environment:
+        Variables:
+          DOORKING_API_BASE_URL: !Ref DoorkingApiBaseUrl
+
+  DoorkingAlexaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${DoorkingAlexaFunction}'
+      RetentionInDays: 14
+
+  DoorkingAlexaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt DoorkingAlexaFunction.Arn
+      Principal: alexa-connectedhome.amazon.com
+      EventSourceToken: !Ref SkillId
+
+Outputs:
+  FunctionArn:
+    Description: ARN of the DoorKing Alexa Smart Home Lambda function.
+    Value: !GetAtt DoorkingAlexaFunction.Arn

@@ -1,0 +1,35 @@
+{
+  "name": "@rouing/doorking-alexa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stateless AWS Lambda Alexa Smart Home v3 adapter for DoorKing Gate Manager.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rouing/doorking-alexa.git"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "node scripts/build.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-security": "^4.2.1",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.77.0"
+  },
+  "license": "MIT"
+}

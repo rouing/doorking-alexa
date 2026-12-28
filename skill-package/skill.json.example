@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "name": "DoorKing Gate",
+          "summary": "Unlock your community DoorKing gate hands-free with your Alexa voice PIN.",
+          "description": "Connects your self-hosted DoorKing Gate Manager account to Alexa Smart Home so authorized residents and staff can check entrance state and perform momentary gate unlocks with an Alexa-managed 4-digit voice PIN.",
+          "examplePhrases": ["Alexa, unlock the Main Gate", "Alexa, is the Main Gate locked"],
+          "keywords": ["gate", "smart lock", "community", "entry"]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "Link a test account on your self-hosted DoorKing Gate Manager server, discover entrances, enable Unlock by voice, and set a 4-digit voice PIN in the Alexa app.",
+      "category": "SMART_HOME",
+      "distributionCountries": ["US"]
+    },
+    "apis": {
+      "smartHome": {
+        "endpoint": {
+          "uri": "arn:aws:lambda:us-east-1:000000000000:function:doorking-alexa"
+        },
+        "protocolVersion": "3"
+      }
+    },
+    "manifestVersion": "1.0",
+    "permissions": [
+      {
+        "name": "alexa::async_event:write"
+      }
+    ],
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false,
+      "locales": {
+        "en-US": {
+          "privacyPolicyUrl": "https://gate.example.com/privacy",
+          "termsOfUseUrl": "https://gate.example.com/terms"
+        }
+      }
+    }
+  }
+}
