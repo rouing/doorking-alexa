@@ -10,8 +10,8 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" /></a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/Node.js-%3E%3D24-339933?style=flat-square&amp;logo=node.js&amp;logoColor=white" alt="Node.js >= 24" />
-    <img src="https://img.shields.io/badge/AWS%20Lambda-nodejs24.x%20arm64-FF9900?style=flat-square&amp;logo=awslambda&amp;logoColor=white" alt="AWS Lambda nodejs24.x arm64" />
+    <img src="https://img.shields.io/badge/Node.js-%3E%3D26-339933?style=flat-square&amp;logo=node.js&amp;logoColor=white" alt="Node.js >= 26" />
+    <img src="https://img.shields.io/badge/AWS%20Lambda-nodejs26.x%20arm64-FF9900?style=flat-square&amp;logo=awslambda&amp;logoColor=white" alt="AWS Lambda nodejs26.x arm64" />
     <img src="https://img.shields.io/badge/Alexa-Smart%20Home%20v3-00CAFF?style=flat-square" alt="Alexa Smart Home v3" />
     <img src="https://img.shields.io/badge/dependencies-zero%20runtime-2EA44F?style=flat-square" alt="Zero runtime dependencies" />
   </p>
@@ -44,7 +44,7 @@ Because all business rules, OAuth 2.0 flows, relay permissions, rate limits, and
 ## Requirements
 
 - A self-hosted `rouing/doorking-api` instance reachable over public HTTPS (`https://gate.example.com`).
-- Node.js `>= 24` and `npm` on Linux, macOS, or WSL with `zip` installed at `/usr/bin/zip` (required by `npm run build` to package `dist/doorking-alexa-lambda.zip`).
+- Node.js `>= 26` and `npm` on Linux, macOS, or WSL with `zip` installed at `/usr/bin/zip` (required by `npm run build` to package `dist/doorking-alexa-lambda.zip`).
 - AWS account and [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html) (for deploying `template.yaml`).
 - Amazon Developer account for the [Alexa Developer Console](https://developer.amazon.com/alexa/console/ask).
 
@@ -131,7 +131,7 @@ Provide the two required CloudFormation parameters when prompted:
 
 `template.yaml` provisions:
 
-- `DoorkingAlexaFunction` (`nodejs24.x`, `arm64`, `256 MB` RAM, `8 s` timeout, handler `index.handler`).
+- `DoorkingAlexaFunction` (`nodejs26.x`, `arm64`, `256 MB` RAM, `8 s` timeout, handler `index.handler`).
 - `DoorkingAlexaLogGroup` with an explicit **14-day** CloudWatch retention policy.
 - `DoorkingAlexaInvokePermission` restricting invocation to `alexa-connectedhome.amazon.com` with `EventSourceToken: !Ref SkillId`.
 
@@ -174,7 +174,7 @@ Copy **all exact full Alexa Redirect URLs** (including `/api/skill/link/{vendorI
 | Component                                  | Usage Profile                                  | Monthly Cost |
 | ------------------------------------------ | ---------------------------------------------- | ------------ |
 | Amazon Developer Account & Beta Testing    | Up to 500 invited residents                    | `$0.00`      |
-| AWS Lambda (`nodejs24.x`, `arm64`, 256 MB) | 1M requests & 400,000 GB-s Always-Free Tier    | `$0.00`      |
+| AWS Lambda (`nodejs26.x`, `arm64`, 256 MB) | 1M requests & 400,000 GB-s Always-Free Tier    | `$0.00`      |
 | AWS CloudWatch Logs (14-day retention)     | 5 GB ingestion & 5 GB archive Always-Free Tier | `$0.00`      |
 
 ### Immediate Kill Switch & Rollback
@@ -221,7 +221,7 @@ Keep changes small and tested. Before opening a pull request, run `npm run forma
 | [`rouing/doorking-win`](https://github.com/rouing/doorking-win)                 | Native Windows 11 WinUI 3 + Windows App SDK + .NET 10 desktop client (ARM64 & x64)                                                                |
 | [`rouing/doorking-lora-bridge`](https://github.com/rouing/doorking-lora-bridge) | ESP32-P4 Rev 3.x RS-232/LoRa USB-to-WSS bridge firmware (ESP-IDF v6.1.1; `p4-eth`, `p4-wifi6`, `p4-nano`)                                         |
 | [`rouing/doorking-docker`](https://github.com/rouing/doorking-docker)           | Public Docker Compose + Caddy On-Demand TLS deployment consuming multi-arch GHCR images                                                           |
-| **[`rouing/doorking-alexa`](https://github.com/rouing/doorking-alexa)**         | Stateless AWS Lambda Alexa Smart Home v3 adapter (`nodejs24.x`, `arm64`, zero runtime deps)                                                       |
+| **[`rouing/doorking-alexa`](https://github.com/rouing/doorking-alexa)**         | Stateless AWS Lambda Alexa Smart Home v3 adapter (`nodejs26.x`, `arm64`, zero runtime deps)                                                       |
 
 ## Disclaimer
 

@@ -20,7 +20,7 @@ Resources:
     Properties:
       CodeUri: dist/
       Handler: index.handler
-      Runtime: nodejs24.x
+      Runtime: nodejs26.x
       Architectures:
         - arm64
       MemorySize: 256
