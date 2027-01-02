@@ -78,18 +78,18 @@ Pass all checks above before opening a PR. Never commit real hostnames, phone nu
 
 ## Related Repositories
 
-| Repository                                                                      | Docs                                                                   | Description                        |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------- |
-| [`rouing/doorking-api`](https://github.com/rouing/doorking-api)                 | [Docs](https://doorking-api.docs7.io)                                  | Fastify API, PostgreSQL 18, codecs |
-| [`rouing/doorking-webui`](https://github.com/rouing/doorking-webui)             | [Docs](https://doorking-docs.docs7.io/web-ui/overview)                 | React 19 + `floor/material` PWA    |
-| [`rouing/doorking-mcp`](https://github.com/rouing/doorking-mcp)                 | [Docs](https://doorking-mcp.docs7.io)                                  | MCP stdio & Streamable HTTP        |
-| [`rouing/doorking-protocol`](https://github.com/rouing/doorking-protocol)       | [Docs](https://doorking-protocol.docs7.io)                             | Browser-safe protocol package      |
-| [`rouing/doorking-android`](https://github.com/rouing/doorking-android)         | [Docs](https://doorking-docs.docs7.io/android/overview)                | Android, Wear OS & Auto app        |
-| [`rouing/doorking-win`](https://github.com/rouing/doorking-win)                 | [Docs](https://doorking-docs.docs7.io/windows/overview)                | Windows 11 WinUI 3 client          |
-| [`rouing/doorking-lora-bridge`](https://github.com/rouing/doorking-lora-bridge) | [Docs](https://doorking-docs.docs7.io/bridge/overview-and-variants)    | ESP32-P4 USB-to-WSS bridge         |
-| [`rouing/doorking-docker`](https://github.com/rouing/doorking-docker)           | [Docs](https://doorking-docs.docs7.io/deploy/docker-compose-and-caddy) | Docker Compose + Caddy stack       |
-| **[`rouing/doorking-alexa`](https://github.com/rouing/doorking-alexa)**         | [Docs](https://doorking-docs.docs7.io/alexa/overview)                  | Alexa Smart Home v3 Lambda         |
-| [`rouing/doorking-docs`](https://github.com/rouing/doorking-docs)               | [Docs](https://doorking-docs.docs7.io)                                 | Unified Docs7 portal               |
+| Repository                                                                      | Docs                                                                | Description                        |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------- |
+| [`rouing/doorking-api`](https://github.com/rouing/doorking-api)                 | [Docs](https://doorking-api.docs7.io)                               | Fastify API, PostgreSQL 18, codecs |
+| [`rouing/doorking-webui`](https://github.com/rouing/doorking-webui)             | [Docs](https://doorking-docs.docs7.io/web-ui/overview)              | React 19 + `floor/material` PWA    |
+| [`rouing/doorking-mcp`](https://github.com/rouing/doorking-mcp)                 | [Docs](https://doorking-mcp.docs7.io)                               | MCP stdio & Streamable HTTP        |
+| [`rouing/doorking-protocol`](https://github.com/rouing/doorking-protocol)       | [Docs](https://doorking-protocol.docs7.io)                          | Browser-safe protocol package      |
+| [`rouing/doorking-android`](https://github.com/rouing/doorking-android)         | [Docs](https://doorking-docs.docs7.io/android/overview)             | Android, Wear OS & Auto app        |
+| [`rouing/doorking-win`](https://github.com/rouing/doorking-win)                 | [Docs](https://doorking-docs.docs7.io/windows/overview)             | Windows 11 WinUI 3 client          |
+| [`rouing/doorking-lora-bridge`](https://github.com/rouing/doorking-lora-bridge) | [Docs](https://doorking-docs.docs7.io/bridge/overview-and-variants) | ESP32-P4 USB-to-WSS bridge         |
+| [`rouing/doorking-docker`](https://github.com/rouing/doorking-docker)           | [Docs](https://doorking-docs.docs7.io/deploy/compose-and-caddy)     | Docker Compose + Caddy stack       |
+| **[`rouing/doorking-alexa`](https://github.com/rouing/doorking-alexa)**         | [Docs](https://doorking-docs.docs7.io/alexa/overview)               | Alexa Smart Home v3 Lambda         |
+| [`rouing/doorking-docs`](https://github.com/rouing/doorking-docs)               | [Docs](https://doorking-docs.docs7.io)                              | Unified Docs7 portal               |
 
 ## Disclaimer
 
